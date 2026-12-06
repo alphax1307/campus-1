@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusPulse — Admin Reports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#65A30D',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6D28D9',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#3F6A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEF35E',
+        'light-on-secondary-container': '#1E3700',
+        'light-tertiary': '#6B3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8F4200',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#DFD7E5',
+        'light-surface-bright': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBF9',
+        'light-surface-container-high': '#EDE5F3',
+        'light-surface-container-highest': '#E8E0EE',
+        'light-on-surface': '#1D1A24',
+        'light-surface-variant': '#E9DFF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CCC3D7',
+        'light-inverse-surface': '#332F39',
+        'light-inverse-on-surface': '#F6EEFC',
+        'light-inverse-primary': '#D3BBFF',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F008D',
+        'dark-primary-container': '#6D28D9',
+        'dark-on-primary-container': '#DAC5FF',
+        'dark-secondary': '#96D947',
+        'dark-on-secondary': '#1E3700',
+        'dark-secondary-container': '#63A109',
+        'dark-on-secondary-container': '#162A00',
+        'dark-tertiary': '#FFB68B',
+        'dark-on-tertiary': '#522300',
+        'dark-tertiary-container': '#8F4200',
+        'dark-on-tertiary-container': '#FFC19E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8E0EE',
+        'dark-surface': '#15121B',
+        'dark-surface-dim': '#15121B',
+        'dark-surface-bright': '#3C3742',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-surface-container-highest': '#37333E',
+        'dark-on-surface': '#E8E0EE',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E8E0EE',
+        'dark-inverse-on-surface': '#332F39',
+        'dark-inverse-primary': '#7331DF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Top Navbar -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-none">CampusPulse</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Admin Analytics</span>
+            </div>
+          </div>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1 bg-light-surface-container-low p-1 rounded-full border border-light-outline-variant">
+            <span class="px-4 py-1.5 rounded-full font-label text-label-md bg-light-primary text-light-on-primary">Admin Reports</span>
+          </nav>
+        </div>
+
+        <!-- Right Corner: Role + Database User ID Dropdowns -->
+        <div class="flex flex-wrap items-center gap-3">
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-2 bg-light-surface-container-low border border-light-outline-variant rounded-md px-3 py-1.5">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Role</span>
+            <select id="role-switcher" onchange="handleRoleSwitch(this.value)" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-light-on-surface focus:ring-0 cursor-pointer">
+              <option value="student">Student</option>
+              <option value="organizer">Organizer</option>
+              <option value="admin" selected>Admin</option>
+            </select>
+          </label>
+
+          <label data-component-id="select-native-id" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-2 bg-light-surface-container-low border border-light-outline-variant rounded-md px-3 py-1.5">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">DB ID</span>
+            <select id="user-id-switcher" onchange="handleUserChange(this.value)" class="bg-transparent border-0 p-0 pr-6 font-mono text-mono-sm text-light-primary focus:ring-0 cursor-pointer">
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 pb-24 flex flex-col gap-8">
+
+      <!-- Header Banner -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-sm">Admin Mode — Campus-Wide Reports</span>
+            </span>
+            <span id="active-user-email" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">dean.ops@campus.edu</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface">
+            Campus Event &amp; Registration Reports
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+            Live capacity utilization, organizer activity, and registration logs across the database.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpis"></div>
+
+      <!-- Event Capacity Table -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+        <div class="px-6 py-4 border-b border-light-surface-variant flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Event Utilization Report</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">events + registrations</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Event Title</th>
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Organizer ID</th>
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Registered / Capacity</th>
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Fill Rate</th>
+              </tr>
+            </thead>
+            <tbody id="admin-report-tbody" class="divide-y divide-light-surface-variant"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Registrations Log -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+        <div class="px-6 py-4 border-b border-light-surface-variant flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recent Registration Activity</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">registrations table</span>
+        </div>
+        <div id="recent-regs-list" class="divide-y divide-light-surface-variant"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const DB_USERS = [
+      { id: 'f00d9988-1122-4455-8899-aabbccddeeff', email: 'dean.ops@campus.edu', role: 'admin' },
+      { id: '9911aabb-3344-5566-7788-ccddeeff0011', email: 'student.affairs@campus.edu', role: 'admin' },
+      { id: '8f2a9c10-4b11-4e2a-91c4-001122334455', email: 'maya.lin@campus.edu', role: 'student' },
+      { id: '3d7e1102-8c44-4a90-b21f-667788990011', email: 'dev.patel@campus.edu', role: 'student' },
+      { id: 'c90e4421-7a12-4c55-9d88-998877665544', email: 'cs.club@campus.edu', role: 'organizer' },
+      { id: 'e12f7734-9b33-4d66-8a11-554433221100', email: 'music.guild@campus.edu', role: 'organizer' }
+    ];
+    const ADMINS = DB_USERS.filter(u => u.role === 'admin');
+
+    const DB_EVENTS = [
+      { id: 'evt-101a-4b2c-9d1e', organizer_id: 'c90e4421-7a12-4c55-9d88-998877665544', title: 'AI Campus Hackathon 2026', capacity: 100, status: 'open' },
+      { id: 'evt-204b-7c3d-8e2f', organizer_id: 'e12f7734-9b33-4d66-8a11-554433221100', title: 'Rooftop Indie Acoustic Night', capacity: 60, status: 'open' },
+      { id: 'evt-309c-1d4e-5f6a', organizer_id: 'c90e4421-7a12-4c55-9d88-998877665544', title: 'Robotics Lab Open House', capacity: 45, status: 'open' },
+      { id: 'evt-412d-8e5f-2a3b', organizer_id: 'e12f7734-9b33-4d66-8a11-554433221100', title: 'Campus Startup Pitch Finals', capacity: 80, status: 'open' }
+    ];
+
+    const DB_REGISTRATIONS = [
+      { id: 'reg-01', user_id: '8f2a9c10-4b11-4e2a-91c4-001122334455', event_id: 'evt-101a-4b2c-9d1e', created_at: '2026-12-05 14:20' },
+      { id: 'reg-02', user_id: '8f2a9c10-4b11-4e2a-91c4-001122334455', event_id: 'evt-204b-7c3d-8e2f', created_at: '2026-12-05 18:05' },
+      { id: 'reg-03', user_id: '3d7e1102-8c44-4a90-b21f-667788990011', event_id: 'evt-101a-4b2c-9d1e', created_at: '2026-12-05 15:10' },
+      { id: 'reg-04', user_id: '3d7e1102-8c44-4a90-b21f-667788990011', event_id: 'evt-309c-1d4e-5f6a', created_at: '2026-12-06 09:12' },
+      { id: 'reg-05', user_id: 'c90e4421-7a12-4c55-9d88-998877665544', event_id: 'evt-204b-7c3d-8e2f', created_at: '2026-12-06 10:00' }
+    ];
+
+    let activeAdminId = ADMINS[0].id;
+    function shortUuid(id) { return id.slice(0, 8) + '...'; }
+
+    function populateUsers() {
+      const sel = document.getElementById('user-id-switcher');
+      sel.innerHTML = ADMINS.map(u => `<option value="${u.id}">${shortUuid(u.id)} (${u.email.split('@')[0]})</option>`).join('');
+      sel.value = activeAdminId;
+    }
+
+    function handleRoleSwitch(role) {
+      if (role === 'student') window.location.href = '../student-events/StudentEvents.html';
+      if (role === 'organizer') window.location.href = '../organizer-hub/OrganizerHub.html';
+    }
+
+    function handleUserChange(uid) {
+      activeAdminId = uid;
+      const u = ADMINS.find(a => a.id === uid);
+      document.getElementById('active-user-email').textContent = u.email;
+    }
+
+    function renderReports() {
+      const totalEvents = DB_EVENTS.length;
+      const totalRegs = DB_REGISTRATIONS.length;
+      const totalCap = DB_EVENTS.reduce((s, e) => s + e.capacity, 0);
+      const fillPct = Math.round((totalRegs / totalCap) * 100);
+      const orgCount = DB_USERS.filter(u => u.role === 'organizer').length;
+
+      document.getElementById('admin-kpis').innerHTML = [
+        { label: 'Total Events', val: totalEvents, note: 'Active in database' },
+        { label: 'Total Registrations', val: totalRegs, note: 'Confirmed RSVPs' },
+        { label: 'Avg Capacity Fill', val: fillPct + '%', note: `${totalRegs} / ${totalCap} seats` },
+        { label: 'Active Organizers', val: orgCount, note: 'Verified host IDs' }
+      ].map(k => `
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface-variant">${k.label}</span>
+          <span class="font-headline text-headline-lg text-light-primary tabular-nums">${k.val}</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">${k.note}</span>
+        </article>`).join('');
+
+      document.getElementById('admin-report-tbody').innerHTML = DB_EVENTS.map(e => {
+        const cnt = DB_REGISTRATIONS.filter(r => r.event_id === e.id).length;
+        const pct = Math.round((cnt / e.capacity) * 100);
+        return `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-6 py-4 font-title text-title-md text-light-on-surface">${e.title}</td>
+            <td class="px-6 py-4 font-mono text-mono-sm text-light-on-surface-variant">${shortUuid(e.organizer_id)}</td>
+            <td class="px-6 py-4"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">${e.status}</span></td>
+            <td class="px-6 py-4 font-mono text-mono-sm text-light-on-surface tabular-nums">${cnt} / ${e.capacity}</td>
+            <td class="px-6 py-4 font-mono text-mono-sm text-light-primary tabular-nums">${pct}%</td>
+          </tr>`;
+      }).join('');
+
+      document.getElementById('recent-regs-list').innerHTML = DB_REGISTRATIONS.map(r => {
+        const u = DB_USERS.find(user => user.id === r.user_id);
+        const e = DB_EVENTS.find(evt => evt.id === r.event_id);
+        return `
+          <div class="px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-mono-sm text-light-secondary">${r.id}</span>
+              <span class="font-body text-body-md text-light-on-surface">${u ? u.email : shortUuid(r.user_id)}</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">registered for</span>
+              <span class="font-title text-title-md text-light-on-surface">${e ? e.title : r.event_id}</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${r.created_at}</span>
+          </div>`;
+      }).join('');
+    }
+
+    populateUsers();
+    renderReports();
+  </script>
+
+
+</body></html>
