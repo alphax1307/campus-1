@@ -1,4 +1,4 @@
-const BASE_URL = 'https://campus-1-1.onrender.com';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://campus-1-1.onrender.com';
 async function request(path, options) {
   let response;
   try { response = await fetch(`${BASE_URL}${path}`, { ...options, headers: { ...(options?.body ? { 'Content-Type': 'application/json' } : {}), ...options?.headers } }); }
